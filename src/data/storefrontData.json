@@ -1,0 +1,647 @@
+{
+    "settings": {
+        "topbar_text": "Koleksi Pakaian Anak Ukuran S–5L • Bahan Lembut & Ramah Kulit • Pengiriman Seluruh Indonesia",
+        "hero_badge": "Koleksi Pilihan 2026",
+        "hero_note": "Edisi Harian & Akhir Pekan",
+        "hero_title": "Little Style, Big Personality.",
+        "hero_subtitle": "Pakaian anak dengan potongan santai dan bahan katun pilihan yang lembut di kulit — dirancang supaya si kecil bebas bergerak, bermain seharian, dan tetap tampil rapi di setiap momen.",
+        "hero_image": "images/zula3.jpeg",
+        "hero_float_slug": "alicia-set",
+        "promo_kicker": "Penawaran Toko Resmi",
+        "promo_title": "Voucher & Harga Spesial di Marketplace Resmi",
+        "promo_desc": "Nikmati potongan harga koleksi pilihan, gratis ongkir, dan kemudahan pembayaran langsung melalui toko resmi LITTLESTU di Shopee dan TikTok Shop.",
+        "about_title": "Dibuat untuk Anak yang Aktif Bergerak",
+        "about_quote": "“Kami percaya gaya anak bukan soal mengikuti tren orang dewasa, melainkan memberi ruang bagi mereka untuk bebas bermain dan menjadi diri sendiri.”",
+        "about_desc": "LITTLESTU hadir untuk orang tua yang menginginkan anaknya tampil rapi tanpa mengorbankan kenyamanan. Setiap potongan kami rancang dari bahan yang lembut di kulit dan dijahit kuat untuk menemani hari-hari aktif si kecil — dari bermain di taman hingga acara keluarga.",
+        "whatsapp_number": "6281288107710",
+        "shopee_url": "https://id.shp.ee/84ng9Z7B",
+        "tiktok_url": "https://www.tiktok.com/@littlestu.kidswear",
+        "instagram_url": "https://www.instagram.com/littlestu.id?stkn=MWRndjBvcnh6ZTdnNg=="
+    },
+    "products": [
+        {
+            "id": 2,
+            "slug": "jiwoo-shirt",
+            "name": "Jiwoo Shirt",
+            "category": "girls boys tops",
+            "category_label": "Kemeja",
+            "badge": "Unisex",
+            "badge_style": "sage",
+            "price_label": "Rp68.000 – Rp98.000",
+            "price_min": 68000,
+            "sizes_available": "S,M,L,2L,3L,4L",
+            "size_note": "Tersedia dalam ukuran S–4L",
+            "description": "Kemeja anak unisex dengan potongan santai dan bahan katun sejuk, cocok dipadukan dengan celana jeans maupun skort.",
+            "primary_image": "images/jiwoo.jpeg",
+            "secondary_image": "images/jiwoo4.jpeg",
+            "gallery_images": [
+                "images/jiwoo.jpeg",
+                "images/jiwoo2.jpeg",
+                "images/jiwoo3.jpeg",
+                "images/jiwoo4.jpeg"
+            ],
+            "colors": [
+                {
+                    "name": "Biru",
+                    "hex": "#86b6d8",
+                    "image": "images/jiwoo3.jpeg"
+                },
+                {
+                    "name": "Pink",
+                    "hex": "#e8a7b8",
+                    "image": "images/jiwoo2.jpeg"
+                }
+            ],
+            "pair_slugs": [
+                "haenim-jeans",
+                "grey-skort"
+            ],
+            "shopee_url": "https://shopee.co.id/LITTLE-STU-kemeja-anak-perempuan-laki-laki-JIWOO-SHIRT-i.7430022.49812956481",
+            "tiktok_url": "https://www.tiktok.com/@littlestu.kidswear",
+            "is_active": 1,
+            "sort_order": 2,
+            "views_count": "123",
+            "clicks_shopee": "31",
+            "clicks_tiktok": "15",
+            "clicks_wa": "13",
+            "created_at": "2026-11-19 18:21:21",
+            "updated_at": "2026-11-20 17:31:29"
+        },
+        {
+            "id": 3,
+            "slug": "haenim-jeans",
+            "name": "Haenim Jeans",
+            "category": "girls boys bottoms",
+            "category_label": "Denim",
+            "badge": "Unisex",
+            "badge_style": "sage",
+            "price_label": "Rp98.000 – Rp118.000",
+            "price_min": 98000,
+            "sizes_available": "S,M,L,2L,3L,4L",
+            "size_note": "Tersedia dalam ukuran S–4L",
+            "description": "Celana denim ringan unisex dengan warna biru muda dan pinggang nyaman, bebas dipakai bermain seharian tanpa terasa panas.",
+            "primary_image": "images/haenim.jpeg",
+            "secondary_image": "images/haenim4.jpeg",
+            "gallery_images": [
+                "images/haenim.jpeg",
+                "images/haenim2.jpeg",
+                "images/haenim3.jpeg",
+                "images/haenim4.jpeg"
+            ],
+            "colors": [
+                {
+                    "name": "Light Blue Denim",
+                    "hex": "#9bb8cf",
+                    "image": "images/haenim.jpeg"
+                }
+            ],
+            "pair_slugs": [
+                "jiwoo-shirt",
+                "hb-shirt"
+            ],
+            "shopee_url": "https://shopee.co.id/LITTLESTU-JEANS-ANAK-UNISEX-HAENIM-JEANS-i.7430022.57614022245",
+            "tiktok_url": "https://www.tiktok.com/@littlestu.kidswear",
+            "is_active": 1,
+            "sort_order": 3,
+            "views_count": "106",
+            "clicks_shopee": "25",
+            "clicks_tiktok": "11",
+            "clicks_wa": "9",
+            "created_at": "2026-11-19 18:21:21",
+            "updated_at": "2026-11-21 12:57:01"
+        },
+        {
+            "id": 4,
+            "slug": "zula-tops",
+            "name": "Zula Tops",
+            "category": "girls tops",
+            "category_label": "Atasan",
+            "badge": "Lookbook Star",
+            "badge_style": "default",
+            "price_label": "Rp88.000 – Rp118.000",
+            "price_min": 88000,
+            "sizes_available": "S,M,L,2L,3L,4L",
+            "size_note": "Tersedia dalam ukuran S–4L",
+            "description": "Atasan tanpa lengan dengan jahitan kontras dan aksen tekstur renda yang manis, sangat cocok dipadukan dengan Kania Jeans maupun Haenim Jeans.",
+            "primary_image": "images/zula.jpeg",
+            "secondary_image": "images/zula2.jpeg",
+            "gallery_images": [
+                "images/zula.jpeg",
+                "images/zula2.jpeg",
+                "images/zula3.jpeg"
+            ],
+            "colors": [
+                {
+                    "name": "Putih",
+                    "hex": "#f7f4ef",
+                    "image": "images/zula.jpeg"
+                }
+            ],
+            "pair_slugs": [
+                "kania-jeans",
+                "haenim-jeans"
+            ],
+            "shopee_url": "https://id.shp.ee/84ng9Z7B",
+            "tiktok_url": "https://www.tiktok.com/@littlestu.kidswear",
+            "is_active": 1,
+            "sort_order": 4,
+            "views_count": "96",
+            "clicks_shopee": "21",
+            "clicks_tiktok": "13",
+            "clicks_wa": "7",
+            "created_at": "2026-11-19 18:21:21",
+            "updated_at": "2026-11-21 19:32:07"
+        },
+        {
+            "id": 5,
+            "slug": "naeil-jumpsuit",
+            "name": "Naeil Jumpsuit",
+            "category": "girls setelan",
+            "category_label": "Overall",
+            "badge": "Playful Pick",
+            "badge_style": "default",
+            "price_label": "Rp98.000 – Rp128.000",
+            "price_min": 98000,
+            "sizes_available": "S,M,L,2L,3L,4L",
+            "size_note": "Tersedia dalam ukuran S–4L",
+            "description": "Jumpsuit denim dengan tali silang yang praktis dipakai dan memberi tampilan aktif serta manis untuk si kecil.",
+            "primary_image": "images/naeil.jpeg",
+            "secondary_image": null,
+            "gallery_images": [
+                "images/naeil.jpeg"
+            ],
+            "colors": [
+                {
+                    "name": "Blue Denim",
+                    "hex": "#2f4154",
+                    "image": "images/naeil.jpeg"
+                }
+            ],
+            "pair_slugs": [
+                "jiwoo-shirt",
+                "hb-shirt"
+            ],
+            "shopee_url": "https://shopee.co.id/LITTLESTU-Baju-Kodok-OverAll-NAEIL-OVERALL-i.7430022.29512327425",
+            "tiktok_url": "https://www.tiktok.com/@littlestu.kidswear",
+            "is_active": 1,
+            "sort_order": 5,
+            "views_count": "64",
+            "clicks_shopee": "16",
+            "clicks_tiktok": "8",
+            "clicks_wa": "5",
+            "created_at": "2026-11-19 18:21:21",
+            "updated_at": "2026-11-19 18:21:21"
+        },
+        {
+            "id": 6,
+            "slug": "sevvy-set",
+            "name": "Sevvy Set",
+            "category": "girls setelan",
+            "category_label": "Setelan",
+            "badge": "Two-Tone",
+            "badge_style": "default",
+            "price_label": "Rp158.000",
+            "price_min": 158000,
+            "sizes_available": "S,M,L,2L,3L,4L",
+            "size_note": "Tersedia dalam ukuran S–4L",
+            "description": "Setelan dua warna yang segar dan ceria dengan detail bordir halus, terbuat dari bahan ringan yang memudahkan anak bebas bergerak.",
+            "primary_image": "images/sevvy.jpeg",
+            "secondary_image": null,
+            "gallery_images": [
+                "images/sevvy.jpeg"
+            ],
+            "colors": [
+                {
+                    "name": "Merah Bata",
+                    "hex": "#8b2e2e",
+                    "image": "images/sevvy.jpeg"
+                },
+                {
+                    "name": "Green",
+                    "hex": "#8BCF72",
+                    "image": "images/sevvy.jpeg"
+                }
+            ],
+            "pair_slugs": [
+                "alicia-set",
+                "naeil-jumpsuit"
+            ],
+            "shopee_url": "https://shopee.co.id/LITTLESTU-SETELAN-ANAK-PEREMPUAN-SEVVY-SET-i.7430022.29442486519",
+            "tiktok_url": "https://www.tiktok.com/@littlestu.kidswear",
+            "is_active": 1,
+            "sort_order": 6,
+            "views_count": "52",
+            "clicks_shopee": "12",
+            "clicks_tiktok": "6",
+            "clicks_wa": "4",
+            "created_at": "2026-11-19 18:21:21",
+            "updated_at": "2026-11-19 18:21:21"
+        },
+        {
+            "id": 7,
+            "slug": "uni-trousers",
+            "name": "Uni Trousers",
+            "category": "girls bottoms",
+            "category_label": "Celana",
+            "badge": "Size S–5L",
+            "badge_style": "default",
+            "price_label": "Rp78.000 – Rp98.000",
+            "price_min": 78000,
+            "sizes_available": "S,M,L,2L,3L,4L,5L",
+            "size_note": "Tersedia dalam ukuran S–5L",
+            "description": "Celana panjang esensial dengan potongan lurus yang rapi hingga ukuran 5L, mudah dipadukan dengan atasan apa pun di lemari si kecil.",
+            "primary_image": "images/uni.jpeg",
+            "secondary_image": null,
+            "gallery_images": [
+                "images/uni.jpeg"
+            ],
+            "colors": [
+                {
+                    "name": "Hitam",
+                    "hex": "#1a1613",
+                    "image": "images/uni.jpeg"
+                }
+            ],
+            "pair_slugs": [
+                "hb-shirt",
+                "jiwoo-shirt"
+            ],
+            "shopee_url": "https://shopee.co.id/LITTLESTU-CELANA-ANAK-PEREMPUAN-UNI-TROUSERS-i.7430022.50916179288",
+            "tiktok_url": "https://www.tiktok.com/@littlestu.kidswear",
+            "is_active": 1,
+            "sort_order": 7,
+            "views_count": "51",
+            "clicks_shopee": "11",
+            "clicks_tiktok": "5",
+            "clicks_wa": "3",
+            "created_at": "2026-11-19 18:21:21",
+            "updated_at": "2026-11-20 16:20:29"
+        },
+        {
+            "id": 8,
+            "slug": "kania-jeans",
+            "name": "Kania Jeans",
+            "category": "boys bottoms girls bottoms",
+            "category_label": "Denim",
+            "badge": "Unisex",
+            "badge_style": "sage",
+            "price_label": "Rp108.000 – Rp138.000",
+            "price_min": 108000,
+            "sizes_available": "S,M,L,2L,3L,4L",
+            "size_note": "Tersedia dalam ukuran S–4L",
+            "description": "Celana jeans anak unisex dengan potongan lurus dan jahitan kontras yang tangguh untuk menemani aktivitas bermain.",
+            "primary_image": "images/kania.jpeg",
+            "secondary_image": "images/kania2.jpeg",
+            "gallery_images": [
+                "images/kania.jpeg",
+                "images/kania2.jpeg",
+                "images/kania3.jpeg"
+            ],
+            "colors": [
+                {
+                    "name": "Dark Denim",
+                    "hex": "#273445",
+                    "image": "images/kania.jpeg"
+                }
+            ],
+            "pair_slugs": [
+                "zula-tops",
+                "jiwoo-shirt"
+            ],
+            "shopee_url": "https://shopee.co.id/LITTLESTU-CELANA-JEANS-ANAK-KANIA-JEANS-i.7430022.54809542702",
+            "tiktok_url": "https://www.tiktok.com/@littlestu.kidswear",
+            "is_active": 1,
+            "sort_order": 8,
+            "views_count": "77",
+            "clicks_shopee": "18",
+            "clicks_tiktok": "9",
+            "clicks_wa": "6",
+            "created_at": "2026-11-19 18:21:21",
+            "updated_at": "2026-11-20 13:08:11"
+        },
+        {
+            "id": 9,
+            "slug": "grey-skort",
+            "name": "Grey Skort",
+            "category": "girls bottoms",
+            "category_label": "Skort",
+            "badge": "Rok Celana",
+            "badge_style": "default",
+            "price_label": "Rp94.000",
+            "price_min": 94000,
+            "sizes_available": "S,M,L,2L,3L,4L",
+            "size_note": "Tersedia dalam ukuran S–4L",
+            "description": "Rok lipit dengan celana pengaman di bagian dalam (skort), memberi tampilan anggun sekaligus leluasa saat anak berlari.",
+            "primary_image": "images/grey.jpeg",
+            "secondary_image": "images/grey2.jpeg",
+            "gallery_images": [
+                "images/grey.jpeg",
+                "images/grey2.jpeg"
+            ],
+            "colors": [
+                {
+                    "name": "Abu-abu",
+                    "hex": "#b5b7ba",
+                    "image": "images/grey.jpeg"
+                }
+            ],
+            "pair_slugs": [
+                "clarisa-top",
+                "jiwoo-shirt"
+            ],
+            "shopee_url": "https://shopee.co.id/LITTLESTU-ROK-ANAK-PEREMPUAN-GREY-SKORT-i.7430022.51109550280",
+            "tiktok_url": "https://www.tiktok.com/@littlestu.kidswear",
+            "is_active": 1,
+            "sort_order": 9,
+            "views_count": "82",
+            "clicks_shopee": "19",
+            "clicks_tiktok": "10",
+            "clicks_wa": "8",
+            "created_at": "2026-11-19 18:21:21",
+            "updated_at": "2026-11-20 01:55:42"
+        },
+        {
+            "id": 10,
+            "slug": "clarisa-top",
+            "name": "Clarisa Top",
+            "category": "girls tops",
+            "category_label": "Atasan",
+            "badge": "New Arrival",
+            "badge_style": "default",
+            "price_label": "Rp169.000",
+            "price_min": 169000,
+            "sizes_available": "S,M,L,2L,3L,4L",
+            "size_note": "Tersedia dalam ukuran S–4L",
+            "description": "Atasan lengan panjang dengan aksen peplum kontras yang anggun, sangat serasi dipadukan dengan celana denim maupun skort.",
+            "primary_image": "images/clarisa.jpeg",
+            "secondary_image": "images/clarisa 1.jpeg",
+            "gallery_images": [
+                "images/clarisa.jpeg",
+                "images/clarisa 1.jpeg",
+                "images/clarisa2.jpeg"
+            ],
+            "colors": [
+                {
+                    "name": "Grey Peplum",
+                    "hex": "#8e9094",
+                    "image": "images/clarisa.jpeg"
+                }
+            ],
+            "pair_slugs": [
+                "grey-skort",
+                "haenim-jeans"
+            ],
+            "shopee_url": "https://shopee.co.id/LITTLESTU-Atasan-Anak-Perempuan-Clarisa-Top-i.7430022.29945076761",
+            "tiktok_url": "https://www.tiktok.com/@littlestu.kidswear",
+            "is_active": 1,
+            "sort_order": 10,
+            "views_count": "69",
+            "clicks_shopee": "15",
+            "clicks_tiktok": "7",
+            "clicks_wa": "6",
+            "created_at": "2026-11-19 18:21:21",
+            "updated_at": "2026-11-19 18:21:21"
+        },
+        {
+            "id": 11,
+            "slug": "hb-shirt",
+            "name": "HB Shirt",
+            "category": "girls tops",
+            "category_label": "Kemeja",
+            "badge": "Monochrome",
+            "badge_style": "default",
+            "price_label": "Rp68.000 – Rp108.000",
+            "price_min": 68000,
+            "sizes_available": "S,M,L,2L,3L,4L",
+            "size_note": "Tersedia dalam ukuran S–4L",
+            "description": "Kemeja kasual anak perempuan dengan pilihan warna monokrom hitam dan putih, mudah dipadukan dengan celana jeans maupun rok.",
+            "primary_image": "images/hbshirt.jpeg",
+            "secondary_image": "images/hbshirt2.jpeg",
+            "gallery_images": [
+                "images/hbshirt.jpeg",
+                "images/hbshirt2.jpeg"
+            ],
+            "colors": [
+                {
+                    "name": "Hitam",
+                    "hex": "#1a1613",
+                    "image": "images/hbshirt.jpeg"
+                },
+                {
+                    "name": "Putih",
+                    "hex": "#ffffff",
+                    "image": "images/hbshirt2.jpeg"
+                }
+            ],
+            "pair_slugs": [
+                "uni-trousers",
+                "haenim-jeans"
+            ],
+            "shopee_url": "http://shopee.co.id/LITTLESTU-Kemeja-Anak-Perempuan-HB-Shirt-i.7430022.45207279299",
+            "tiktok_url": "https://www.tiktok.com/@littlestu.kidswear",
+            "is_active": 1,
+            "sort_order": 11,
+            "views_count": "64",
+            "clicks_shopee": "13",
+            "clicks_tiktok": "5",
+            "clicks_wa": "4",
+            "created_at": "2026-11-19 18:21:21",
+            "updated_at": "2026-11-21 12:57:03"
+        }
+    ],
+    "slides": [
+        {
+            "id": 1,
+            "pill_label": "Look 01 / Everyday Sweet",
+            "title": "Zula Sleeveless & Kania Denim",
+            "description": "Perpaduan atasan putih bertekstur renda dengan celana denim gelap yang rapi.",
+            "image": "images/zula.jpeg",
+            "hotspots": [
+                {
+                    "slug": "zula-tops",
+                    "label": "Zula Tops · Rp88rb",
+                    "top": 26,
+                    "left": 58
+                },
+                {
+                    "slug": "kania-jeans",
+                    "label": "Kania Jeans · Rp108rb",
+                    "top": 48,
+                    "left": 66
+                }
+            ],
+            "sort_order": "1",
+            "is_active": "1"
+        },
+        {
+            "id": 2,
+            "pill_label": "Look 02 / Casual Classic",
+            "title": "Jiwoo Striped Shirt & Grey Skort",
+            "description": "Gaya kasual ala Korea dengan kemeja katun sejuk dan rok celana lipit.",
+            "image": "images/jiwoo3.jpeg",
+            "hotspots": [
+                {
+                    "slug": "jiwoo-shirt",
+                    "label": "Jiwoo Shirt · Rp68rb",
+                    "top": 26,
+                    "left": 58
+                },
+                {
+                    "slug": "grey-skort",
+                    "label": "Grey Skort · Rp94rb",
+                    "top": 48,
+                    "left": 66
+                }
+            ],
+            "sort_order": "2",
+            "is_active": "1"
+        },
+        {
+            "id": 3,
+            "pill_label": "Look 03 / Active Denim",
+            "title": "Haenim Light Blue Denim",
+            "description": "Celana denim ringan unisex yang adem dan fleksibel untuk bermain seharian.",
+            "image": "images/haenim3.jpeg",
+            "hotspots": [
+                {
+                    "slug": "haenim-jeans",
+                    "label": "Haenim Jeans · Rp98rb",
+                    "top": 38,
+                    "left": 62
+                }
+            ],
+            "sort_order": "3",
+            "is_active": "1"
+        }
+    ],
+    "reviews": [
+        {
+            "id": 1,
+            "author_name": "Bunda Nadia",
+            "city": "Jakarta Selatan",
+            "product_tag": "Alicia Set · Size L",
+            "rating": 5,
+            "quote": "Bahannya lembut banget dan rajutannya rapi, nggak bikin gatal di kulit anakku yang aktif. Dipakai jalan seharian tetap adem dan jatuhnya cantik!",
+            "sort_order": "1",
+            "is_active": "1"
+        },
+        {
+            "id": 2,
+            "author_name": "Mama Rania",
+            "city": "Surabaya",
+            "product_tag": "Haenim Jeans & Jiwoo Shirt",
+            "rating": 5,
+            "quote": "Denimnya ringan dan pinggangnya karet elastis, jadi anakku gampang gerak dan lari-larian. Kemeja Jiwoo-nya juga sejuk dipakai kembaran kakak-adik.",
+            "sort_order": "2",
+            "is_active": "1"
+        },
+        {
+            "id": 3,
+            "author_name": "Bunda Clara",
+            "city": "Bandung",
+            "product_tag": "Grey Skort · Size 3L",
+            "rating": 5,
+            "quote": "Suka sekali karena di balik roknya sudah ada celana dalaman yang nyaman. Pengiriman cepat dan dikemas rapi.",
+            "sort_order": "3",
+            "is_active": "1"
+        }
+    ],
+    "faqs": [
+        {
+            "id": 1,
+            "question": "Bagaimana jika ukuran anak berada di antara dua size?",
+            "answer": "Kami menyarankan memilih satu ukuran lebih besar agar pakaian lebih leluasa dipakai bergerak dan dapat digunakan lebih lama seiring pertumbuhan si kecil. Kamu juga bisa memakai fitur Kalkulator Ukuran di atas.",
+            "sort_order": "1",
+            "is_active": "1"
+        },
+        {
+            "id": 2,
+            "question": "Apakah bahan pakaian aman dan adem untuk kulit sensitif?",
+            "answer": "Ya. Seluruh koleksi LITTLESTU menggunakan bahan katun pilihan, rajut halus, dan denim ringan yang menyerap keringat serta bebas dari tekstur kasar.",
+            "sort_order": "2",
+            "is_active": "1"
+        },
+        {
+            "id": 3,
+            "question": "Bagaimana cara memesan dan kapan jadwal pengiriman?",
+            "answer": "Pemesanan dapat dilakukan langsung melalui Shopee, TikTok Shop, atau WhatsApp Admin. Pesanan yang terkonfirmasi sebelum pukul 15.00 WIB akan dikirim pada hari yang sama (Senin–Sabtu).",
+            "sort_order": "3",
+            "is_active": "1"
+        },
+        {
+            "id": 4,
+            "question": "Bagaimana tips mencuci agar warna dan serat tetap awet?",
+            "answer": "Cuci menggunakan air bersuhu normal dengan deterjen lembut, hindari pemutih, dan jemur di tempat teduh dengan posisi pakaian dibalik bagian dalamnya.",
+            "sort_order": "4",
+            "is_active": "1"
+        }
+    ],
+    "sizeGuides": [
+        {
+            "id": 1,
+            "size_code": "S",
+            "age_range": "1 – 2 Tahun",
+            "height_range": "80 – 90 cm",
+            "weight_range": "10 – 13 kg",
+            "max_height": 90,
+            "max_weight": 13,
+            "max_age": 2,
+            "sort_order": "1"
+        },
+        {
+            "id": 2,
+            "size_code": "M",
+            "age_range": "2 – 3 Tahun",
+            "height_range": "90 – 100 cm",
+            "weight_range": "13 – 16 kg",
+            "max_height": 100,
+            "max_weight": 16,
+            "max_age": 3,
+            "sort_order": "2"
+        },
+        {
+            "id": 3,
+            "size_code": "L",
+            "age_range": "4 – 5 Tahun",
+            "height_range": "100 – 110 cm",
+            "weight_range": "16 – 20 kg",
+            "max_height": 110,
+            "max_weight": 20,
+            "max_age": 5,
+            "sort_order": "3"
+        },
+        {
+            "id": 4,
+            "size_code": "XL / 2L",
+            "age_range": "6 – 7 Tahun",
+            "height_range": "110 – 120 cm",
+            "weight_range": "20 – 25 kg",
+            "max_height": 120,
+            "max_weight": 25,
+            "max_age": 7,
+            "sort_order": "4"
+        },
+        {
+            "id": 5,
+            "size_code": "3L",
+            "age_range": "8 – 9 Tahun",
+            "height_range": "120 – 130 cm",
+            "weight_range": "25 – 30 kg",
+            "max_height": 130,
+            "max_weight": 30,
+            "max_age": 9,
+            "sort_order": "5"
+        },
+        {
+            "id": 6,
+            "size_code": "4L – 5L",
+            "age_range": "10 – 12 Tahun",
+            "height_range": "130 – 145 cm",
+            "weight_range": "30 – 38 kg",
+            "max_height": 999,
+            "max_weight": 999,
+            "max_age": 99,
+            "sort_order": "6"
+        }
+    ]
+}
