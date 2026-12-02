@@ -31,7 +31,7 @@ export default function NewsletterSection() {
     if (Array.isArray(list) && list.includes(value)) {
       setStatus({
         type: 'success',
-        text: 'Email kamu sudah terdaftar di keluarga LITTLESTU. Terima kasih!',
+        text: 'Email kamu sudah terdaftar.',
       });
       return;
     }
@@ -44,16 +44,15 @@ export default function NewsletterSection() {
     setEmail('');
     setStatus({
       type: 'success',
-      text: 'Terima kasih! Email kamu berhasil didaftarkan untuk kabar koleksi terbaru.',
+      text: 'Email kamu berhasil didaftarkan untuk info koleksi baru.',
     });
   };
 
   return (
-    <section className="newsletter reveal" aria-label="Berlangganan kabar terbaru">
-      <div className="newsletter-inner">
-        <span className="section-eyebrow">Kabar Koleksi Baru</span>
-        <h2>Join Our Little Family</h2>
-        <p>Daftarkan email kamu untuk mendapatkan info rilis koleksi baru dan penawaran eksklusif lebih dulu.</p>
+    <section className="newsletter" aria-label="Berlangganan kabar terbaru">
+      <div className="newsletter-inner" data-reveal>
+        <h2>Info koleksi baru</h2>
+        <p>Daftarkan email kamu untuk kabar rilis koleksi terbaru.</p>
         <form id="newsletterForm" noValidate onSubmit={handleSubmit}>
           <div className="newsletter-field">
             <label className="visually-hidden" htmlFor="newsletterEmail">
@@ -64,14 +63,14 @@ export default function NewsletterSection() {
               type="email"
               id="newsletterEmail"
               name="email"
-              placeholder="Masukkan alamat email kamu…"
+              placeholder="Alamat email kamu"
               autoComplete="email"
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
             />
             <button type="submit" className="btn btn-primary">
-              Berlangganan
+              Daftar
             </button>
           </div>
           <p

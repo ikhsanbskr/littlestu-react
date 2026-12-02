@@ -15,16 +15,12 @@ export default function ReviewsFaqSection({ reviews, faqs }) {
   return (
     <section className="reviews-faq" id="reviews-faq" aria-label="Ulasan pelanggan dan tanya jawab">
       <div className="reviews-faq-inner">
-        <div className="reviews-block reveal">
-          <p className="section-eyebrow">Kata Orang Tua · ★ 4.9/5.0</p>
-          <h2>Dipercaya Ibu &amp; Si Kecil</h2>
-          <p className="reviews-intro">
-            Ulasan asli dari orang tua yang telah berbelanja melalui toko resmi LITTLESTU.
-          </p>
+        <div className="reviews-block" data-reveal>
+          <h2>Ulasan pembeli · 4,9 / 5</h2>
 
           <div className="reviews-list">
-            {reviews.map((rev) => (
-              <article className="review-card" key={rev.id}>
+            {reviews.map((rev, idx) => (
+              <article className="review-card" key={rev.id} data-reveal style={{ '--stagger': `${idx * 65}ms` }}>
                 <div className="review-top">
                   <span className="review-stars" aria-label={`Rating ${rev.rating} dari 5`}>
                     {'★'.repeat(Number(rev.rating) || 5)}
@@ -40,12 +36,8 @@ export default function ReviewsFaqSection({ reviews, faqs }) {
           </div>
         </div>
 
-        <div className="faq-block reveal" id="faq">
-          <p className="section-eyebrow">Tanya Jawab (FAQ)</p>
-          <h2>Informasi Pemesanan &amp; Perawatan</h2>
-          <p className="reviews-intro">
-            Jawaban singkat untuk pertanyaan yang paling sering diajukan sebelum memesan.
-          </p>
+        <div className="faq-block" id="faq" data-reveal style={{ '--stagger': '90ms' }}>
+          <h2>Pertanyaan umum</h2>
 
           <div className="faq-list">
             {faqs.map((faq) => {
@@ -64,7 +56,9 @@ export default function ReviewsFaqSection({ reviews, faqs }) {
                     </span>
                   </button>
                   <div className={`faq-answer${isOpen ? ' is-open' : ''}`}>
-                    <p>{faq.answer}</p>
+                    <div className="faq-answer-inner">
+                      <p>{faq.answer}</p>
+                    </div>
                   </div>
                 </div>
               );

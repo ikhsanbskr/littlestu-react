@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import storefrontData from './data/storefrontData.json';
-import { useReveal } from './hooks/useReveal';
+import { useScrollProgress, useScrollReveal } from './hooks/useScrollMotion';
 import Topbar from './components/Topbar';
 import Header from './components/Header';
 import HeroSection from './components/HeroSection';
@@ -8,19 +8,20 @@ import PerksSection from './components/PerksSection';
 import CategoriesSection from './components/CategoriesSection';
 import LookbookSection from './components/LookbookSection';
 import CatalogSection from './components/CatalogSection';
+import OccasionSection from './components/OccasionSection';
 import PromoSection from './components/PromoSection';
 import SizeGuideSection from './components/SizeGuideSection';
+import StyleGallerySection from './components/StyleGallerySection';
 import ReviewsFaqSection from './components/ReviewsFaqSection';
 import AboutSection from './components/AboutSection';
 import NewsletterSection from './components/NewsletterSection';
 import Footer from './components/Footer';
 import ProductModal from './components/ProductModal';
+import WishlistDrawer from './components/WishlistDrawer';
 
 const FAV_STORAGE_KEY = 'littlestu_favs_v1';
 
 export default function App() {
-  useReveal();
-
   const { settings, products, slides, reviews, faqs, sizeGuides } = storefrontData;
 
   const waNumber = settings.whatsapp_number || '6281288107710';
@@ -36,9 +37,6 @@ export default function App() {
     return map;
   }, [products]);
 
-  const heroFloatSlug = settings.hero_float_slug || 'alicia-set';
-  const heroFloatProduct = productMap[heroFloatSlug] || products[0] || null;
-
   const [activeCategory, setActiveCategory] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [sortMode, setSortMode] = useState('default');
@@ -50,11 +48,15 @@ export default function App() {
       return new Set();
     }
   });
-  const [modalProduct, setModalProduct] = useState(null);
+  const [wishlistOpen, setWishlistOpen] = useState(false);
+  const [modalState, setModalState] = useState({ product: null, size: '', color: '' });
   const [toastMsg, setToastMsg] = useState('');
   const [toastVisible, setToastVisible] = useState(false);
   const [showBackToTop, setShowBackToTop] = useState(false);
   const toastTimerRef = useRef(null);
+
+  const scrollProgress = useScrollProgress();
+  useScrollReveal([activeCategory, searchQuery, sortMode]);
 
   useEffect(() => {
     const onScroll = () => setShowBackToTop(window.scrollY >= 500);
@@ -85,11 +87,16 @@ export default function App() {
           localStorage.setItem(FAV_STORAGE_KEY, JSON.stringify([...next]));
         } catch (_) {}
 
-        showToast(added ? `${name || 'Produk'} disimpan ke favorit ♥` : 'Dihapus dari favorit');
+        showToast(added ? `${name || 'Produk'} disimpan ke favorit` : 'Dihapus dari favorit');
         return next;
       });
     },
     [showToast]
+  );
+
+  const favoriteProducts = useMemo(
+    () => products.filter((p) => favorites.has(p.slug)),
+    [products, favorites]
   );
 
   const selectCategory = useCallback((filter, shouldScroll = false) => {
@@ -138,16 +145,25 @@ export default function App() {
     return filtered;
   }, [products, activeCategory, searchQuery, sortMode, favorites]);
 
+  const openProductModal = useCallback((product, opts = {}) => {
+    if (!product) return;
+    setModalState({
+      product,
+      size: opts.size || '',
+      color: opts.color || '',
+    });
+  }, []);
+
   const openProductBySlug = useCallback(
-    (slug) => {
+    (slug, opts = {}) => {
       const found = productMap[slug];
-      if (found) setModalProduct(found);
+      if (found) openProductModal(found, opts);
     },
-    [productMap]
+    [productMap, openProductModal]
   );
 
   const closeModal = useCallback(() => {
-    setModalProduct(null);
+    setModalState({ product: null, size: '', color: '' });
   }, []);
 
   return (
@@ -162,18 +178,18 @@ export default function App() {
         shopeeUrl={shopeeUrl}
         waNumber={waNumber}
         favCount={favorites.size}
-        isFavFilterActive={activeCategory === 'favorites'}
-        onToggleFavFilter={() => selectCategory('favorites', true)}
+        isWishlistOpen={wishlistOpen}
+        onOpenWishlist={() => setWishlistOpen(true)}
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
         matchCount={filteredAndSortedProducts.length}
+        scrollProgress={scrollProgress}
       />
 
       <main id="main-content">
         <HeroSection
           settings={settings}
-          productsCount={products.length}
-          heroFloatProduct={heroFloatProduct}
+          productMap={productMap}
           onOpenProductBySlug={openProductBySlug}
         />
 
@@ -195,13 +211,21 @@ export default function App() {
           onSortChange={setSortMode}
           favorites={favorites}
           onToggleFav={toggleFavorite}
-          onOpenModal={setModalProduct}
+          onOpenModal={openProductModal}
           onResetFilters={resetFilters}
+        />
+
+        <OccasionSection
+          productMap={productMap}
+          waNumber={waNumber}
+          onOpenProduct={openProductModal}
         />
 
         <PromoSection settings={settings} shopeeUrl={shopeeUrl} tiktokUrl={tiktokUrl} />
 
         <SizeGuideSection sizeGuides={sizeGuides} waNumber={waNumber} />
+
+        <StyleGallerySection onOpenProductBySlug={openProductBySlug} />
 
         <ReviewsFaqSection reviews={reviews} faqs={faqs} />
 
@@ -226,7 +250,7 @@ export default function App() {
         hidden={!showBackToTop}
         onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
       >
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <path d="M12 19V5M6 11l6-6 6 6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </button>
@@ -235,13 +259,24 @@ export default function App() {
         {toastMsg}
       </div>
 
+      <WishlistDrawer
+        isOpen={wishlistOpen}
+        favoriteProducts={favoriteProducts}
+        waNumber={waNumber}
+        onClose={() => setWishlistOpen(false)}
+        onRemoveFav={toggleFavorite}
+        onOpenProduct={openProductModal}
+      />
+
       <ProductModal
-        product={modalProduct}
+        product={modalState.product}
+        initialSize={modalState.size}
+        initialColor={modalState.color}
         productMap={productMap}
         waNumber={waNumber}
         defaultShopeeUrl={shopeeUrl}
         defaultTiktokUrl={tiktokUrl}
-        onSelectProduct={setModalProduct}
+        onSelectProduct={openProductModal}
         onClose={closeModal}
       />
     </>

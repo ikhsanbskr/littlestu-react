@@ -2,15 +2,15 @@ import { handleImgError, imgUrl } from '../utils/helpers';
 
 export default function PromoSection({ settings, shopeeUrl, tiktokUrl }) {
   return (
-    <section className="promo reveal" aria-label="Penawaran spesial">
-      <div className="promo-grid">
+    <section className="promo" aria-label="Penawaran spesial">
+      <div className="promo-grid" data-reveal>
         <div className="promo-copy">
-          <span className="promo-kicker">{settings.promo_kicker || 'Penawaran Toko Resmi'}</span>
-          <h2>{settings.promo_title || 'Voucher & Harga Spesial di Marketplace Resmi'}</h2>
-          <p>{settings.promo_desc || ''}</p>
+          <span className="promo-kicker">{settings.promo_kicker || 'Toko resmi'}</span>
+          <h2>{settings.promo_title || 'Voucher dan promo di toko resmi'}</h2>
+          <p>{settings.promo_desc || 'Dapatkan potongan harga dan gratis ongkir di Shopee serta TikTok Shop LITTLESTU.'}</p>
           <div className="promo-actions">
             <a href={shopeeUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
-              Kunjungi Shopee
+              Buka Shopee
             </a>
             <a href={tiktokUrl} target="_blank" rel="noopener noreferrer" className="btn btn-ghost-light">
               Buka TikTok Shop

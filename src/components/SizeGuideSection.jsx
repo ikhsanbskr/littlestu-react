@@ -45,11 +45,11 @@ export default function SizeGuideSection({ sizeGuides, waNumber }) {
     if (loosePref && bestIdx < tiers.length - 1) bestIdx += 1;
 
     const tier = tiers[bestIdx];
-    const waText = `Halo Admin LITTLESTU, saya ingin konsultasi ukuran baju anak (Usia: ${age} thn, Tinggi: ${height} cm, Berat: ${weight} kg). Hasil kalkulator merekomendasikan *Ukuran ${tier.code}*. Apakah sudah pas?`;
+    const waText = `Halo Admin LITTLESTU, saya ingin konsultasi ukuran baju anak (Usia: ${age} thn, Tinggi: ${height} cm, Berat: ${weight} kg). Hasil kalkulator merekomendasikan Ukuran ${tier.code}. Apakah sudah pas?`;
 
     return {
       code: tier.code,
-      desc: `Cocok untuk tinggi ~${height} cm & berat ~${weight} kg (${
+      desc: `Tinggi ${height} cm, berat ${weight} kg (${
         loosePref ? 'potongan agak longgar' : `estimasi usia ${tier.ageLabel}`
       }).`,
       waUrl: buildWaUrl(waNumber, waText),
@@ -58,26 +58,22 @@ export default function SizeGuideSection({ sizeGuides, waNumber }) {
 
   return (
     <section className="size-guide" id="size-guide" aria-label="Kalkulator dan panduan ukuran anak">
-      <div className="section-head">
+      <div className="section-head" data-reveal>
         <div>
-          <p className="section-eyebrow">Smart Size Finder</p>
-          <h2>Kalkulator &amp; Panduan Ukuran Anak</h2>
+          <h2>Cek ukuran anak</h2>
         </div>
-        <p className="section-note">Masukkan tinggi dan berat badan si kecil untuk rekomendasi instan</p>
       </div>
 
       <div className="size-guide-inner">
-        <div className="size-calc-card reveal">
+        <div className="size-calc-card" data-reveal>
           <div className="size-calc-head">
-            <span className="calc-badge">Rekomendasi Otomatis</span>
-            <h3>Cek Ukuran Terbaik Si Kecil</h3>
-            <p>Sesuaikan dengan postur anak agar nyaman dipakai bergerak seharian.</p>
+            <h3>Kalkulator ukuran</h3>
           </div>
 
           <form id="sizeCalcForm" className="size-calc-form" noValidate onSubmit={(e) => e.preventDefault()}>
             <div className="calc-row">
               <div className="calc-field">
-                <label htmlFor="calcAge">Usia Anak (Tahun)</label>
+                <label htmlFor="calcAge">Usia (tahun)</label>
                 <input
                   type="number"
                   id="calcAge"
@@ -89,7 +85,7 @@ export default function SizeGuideSection({ sizeGuides, waNumber }) {
                 />
               </div>
               <div className="calc-field">
-                <label htmlFor="calcWeight">Berat Badan (kg)</label>
+                <label htmlFor="calcWeight">Berat (kg)</label>
                 <input
                   type="number"
                   id="calcWeight"
@@ -101,7 +97,7 @@ export default function SizeGuideSection({ sizeGuides, waNumber }) {
                 />
               </div>
               <div className="calc-field">
-                <label htmlFor="calcHeight">Tinggi Badan (cm)</label>
+                <label htmlFor="calcHeight">Tinggi (cm)</label>
                 <input
                   type="number"
                   id="calcHeight"
@@ -115,7 +111,7 @@ export default function SizeGuideSection({ sizeGuides, waNumber }) {
             </div>
 
             <div className="calc-fit-row" role="radiogroup" aria-label="Preferensi potongan pakaian">
-              <span className="calc-fit-label">Preferensi Potongan:</span>
+              <span className="calc-fit-label">Potongan:</span>
               <div className="calc-fit-options">
                 <label className="fit-chip">
                   <input
@@ -125,7 +121,7 @@ export default function SizeGuideSection({ sizeGuides, waNumber }) {
                     checked={fitPref === 'regular'}
                     onChange={() => setFitPref('regular')}
                   />
-                  <span>Pas di Badan (Regular)</span>
+                  <span>Pas di badan</span>
                 </label>
                 <label className="fit-chip">
                   <input
@@ -135,7 +131,7 @@ export default function SizeGuideSection({ sizeGuides, waNumber }) {
                     checked={fitPref === 'loose'}
                     onChange={() => setFitPref('loose')}
                   />
-                  <span>Agak Longgar (+1 Size)</span>
+                  <span>Agak longgar (+1 ukuran)</span>
                 </label>
               </div>
             </div>
@@ -143,7 +139,7 @@ export default function SizeGuideSection({ sizeGuides, waNumber }) {
 
           <div className="size-calc-result" id="sizeCalcResult" aria-live="polite">
             <div className="result-badge-wrap">
-              <span className="result-kicker">Rekomendasi Kami</span>
+              <span className="result-kicker">Rekomendasi</span>
               <strong className="result-size" id="calcResultSize">
                 Ukuran {result.code}
               </strong>
@@ -153,22 +149,22 @@ export default function SizeGuideSection({ sizeGuides, waNumber }) {
                 {result.desc}
               </p>
               <a href={result.waUrl} target="_blank" rel="noopener noreferrer" className="result-wa-link" id="calcWaLink">
-                Konsultasikan ukuran ini via WhatsApp →
+                Tanya ukuran via WhatsApp →
               </a>
             </div>
           </div>
         </div>
 
-        <div className="size-table-card reveal">
+        <div className="size-table-card" data-reveal style={{ '--stagger': '90ms' }}>
           <div className="size-table-wrap">
             <table className="size-table">
-              <caption>Tabel Referensi Standar LITTLESTU (S – 5L)</caption>
+              <caption>Tabel ukuran standar LITTLESTU (S – 5L)</caption>
               <thead>
                 <tr>
                   <th scope="col">Ukuran</th>
-                  <th scope="col">Estimasi Usia</th>
-                  <th scope="col">Tinggi Badan</th>
-                  <th scope="col">Berat Badan</th>
+                  <th scope="col">Usia</th>
+                  <th scope="col">Tinggi badan</th>
+                  <th scope="col">Berat badan</th>
                 </tr>
               </thead>
               <tbody>
@@ -190,7 +186,7 @@ export default function SizeGuideSection({ sizeGuides, waNumber }) {
             </table>
           </div>
           <p className="size-table-note">
-            *Baris yang disorot menyesuaikan hasil kalkulator di samping. Toleransi jahitan 1–2 cm.
+            Baris tersorot mengikuti hasil kalkulator. Toleransi jahitan 1–2 cm.
           </p>
         </div>
       </div>

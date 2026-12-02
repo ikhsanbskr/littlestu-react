@@ -12,18 +12,15 @@ export default function LookbookSection({ slides, onOpenProductBySlug }) {
 
   return (
     <section className="featured" id="collection" aria-label="Lookbook pilihan">
-      <div className="section-head">
+      <div className="section-head" data-reveal>
         <div>
-          <p className="section-eyebrow">Editorial Lookbook · Shop The Look</p>
-          <h2>Inspirasi Padu Padan Si Kecil</h2>
+          <h2>Inspirasi padu padan</h2>
         </div>
-        <p className="section-note">
-          Klik titik <strong>+</strong> pada foto untuk melihat produk yang dikenakan
-        </p>
+        <p className="section-note">Klik tanda + pada foto untuk detail produk</p>
       </div>
 
       <div className="featured-bento">
-        <div className="featured-slider" id="featuredSlider">
+        <div className="featured-slider" id="featuredSlider" data-reveal>
           <div className="featured-track" style={{ transform: `translateX(-${currentSlide * 100}%)` }}>
             {slides.map((slide) => {
               const hotspots = slide.hotspots || [];
@@ -63,7 +60,7 @@ export default function LookbookSection({ slides, onOpenProductBySlug }) {
                             className="look-chip js-open-by-id"
                             onClick={() => hs.slug && onOpenProductBySlug(hs.slug)}
                           >
-                            {String(hs.label || '').split('·')[0]} →
+                            {String(hs.label || '').split('·')[0].trim()} →
                           </button>
                         ))}
                       </div>
@@ -109,7 +106,7 @@ export default function LookbookSection({ slides, onOpenProductBySlug }) {
         </div>
 
         <div className="featured-side">
-          <article className="lookbook-card reveal">
+          <article className="lookbook-card" data-reveal style={{ '--stagger': '80ms' }}>
             <img
               src={imgUrl('images/alicia4.jpeg')}
               alt="Alicia Knit & Pleated Set"
@@ -117,20 +114,20 @@ export default function LookbookSection({ slides, onOpenProductBySlug }) {
               onError={handleImgError}
             />
             <div className="lookbook-card-overlay">
-              <span className="lookbook-tag">Setelan Favorit</span>
+              <span className="lookbook-tag">Setelan</span>
               <h3>Alicia Knit &amp; Pleated Skirt</h3>
-              <p>Rp108.000 – Rp138.000 · Ukuran S–4L</p>
+              <p>Rp108.000 – Rp138.000 · S–4L</p>
               <button
                 type="button"
                 className="lookbook-btn js-open-by-id"
                 onClick={() => onOpenProductBySlug('alicia-set')}
               >
-                Lihat Detail Setelan →
+                Lihat detail →
               </button>
             </div>
           </article>
 
-          <article className="lookbook-card reveal">
+          <article className="lookbook-card" data-reveal style={{ '--stagger': '160ms' }}>
             <img
               src={imgUrl('images/clarisa2.jpeg')}
               alt="Clarisa Top & Skort Pairing"
@@ -138,15 +135,15 @@ export default function LookbookSection({ slides, onOpenProductBySlug }) {
               onError={handleImgError}
             />
             <div className="lookbook-card-overlay">
-              <span className="lookbook-tag">Monochrome Chic</span>
-              <h3>Clarisa Top &amp; Skort Pairing</h3>
-              <p>Rp169.000 · Bahan Adem &amp; Ringan</p>
+              <span className="lookbook-tag">Monokrom</span>
+              <h3>Clarisa Top &amp; Skort</h3>
+              <p>Rp169.000 · Katun ringan</p>
               <button
                 type="button"
                 className="lookbook-btn js-open-by-id"
                 onClick={() => onOpenProductBySlug('clarisa-top')}
               >
-                Lihat Detail Atasan →
+                Lihat detail →
               </button>
             </div>
           </article>

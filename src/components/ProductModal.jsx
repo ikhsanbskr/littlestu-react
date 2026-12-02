@@ -3,6 +3,8 @@ import { buildWaUrl, FALLBACK_IMG, handleImgError, imgUrl } from '../utils/helpe
 
 export default function ProductModal({
   product,
+  initialSize = '',
+  initialColor = '',
   productMap,
   waNumber,
   defaultShopeeUrl,
@@ -54,9 +56,20 @@ export default function ProductModal({
       lastFocusedRef.current = document.activeElement;
     }
 
-    setSlideIdx(0);
-    setSelectedColor(colors[0]?.name || '');
-    setSelectedSize(sizes.includes('L') ? 'L' : (sizes[0] || 'L'));
+    const matchedColorIdx = initialColor
+      ? colors.findIndex((c) => c.name === initialColor)
+      : 0;
+    const startColorIdx = matchedColorIdx >= 0 ? matchedColorIdx : 0;
+
+    setSlideIdx(startColorIdx < images.length ? startColorIdx : 0);
+    setSelectedColor(colors[startColorIdx]?.name || colors[0]?.name || '');
+    setSelectedSize(
+      initialSize && sizes.includes(initialSize)
+        ? initialSize
+        : sizes.includes('L')
+        ? 'L'
+        : sizes[0] || 'L'
+    );
     document.body.classList.add('modal-open');
 
     const raf = requestAnimationFrame(() => {
@@ -73,7 +86,7 @@ export default function ProductModal({
       cancelAnimationFrame(raf);
       document.removeEventListener('keydown', onKeyDown);
     };
-  }, [product, colors, sizes, onClose]);
+  }, [product, initialSize, initialColor, images.length, colors, sizes, onClose]);
 
   if (!product) return null;
 
@@ -82,11 +95,11 @@ export default function ProductModal({
     setSlideIdx(((idx % totalImages) + totalImages) % totalImages);
   };
 
-  const colorPart = selectedColor ? ` warna *${selectedColor}*` : '';
-  const sizePart = selectedSize ? ` ukuran *${selectedSize}*` : '';
+  const colorPart = selectedColor ? ` warna ${selectedColor}` : '';
+  const sizePart = selectedSize ? ` ukuran ${selectedSize}` : '';
   const waHref = buildWaUrl(
     waNumber,
-    `Halo Admin LITTLESTU, saya tertarik memesan *${product.name}*${colorPart}${sizePart}. Apakah stoknya masih tersedia?`
+    `Halo Admin LITTLESTU, saya tertarik memesan ${product.name}${colorPart}${sizePart}. Apakah stoknya masih tersedia?`
   );
 
   return (
@@ -114,8 +127,8 @@ export default function ProductModal({
             onClick={onClose}
           >
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <line x1="5" y1="5" x2="19" y2="19" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-              <line x1="19" y1="5" x2="5" y2="19" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+              <line x1="5" y1="5" x2="19" y2="19" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+              <line x1="19" y1="5" x2="5" y2="19" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
             </svg>
           </button>
 
@@ -145,8 +158,8 @@ export default function ProductModal({
                     aria-label="Foto sebelumnya"
                     onClick={() => goToSlide(slideIdx - 1)}
                   >
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                      <path d="M14.5 5 8 12l6.5 7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M14.5 5 8 12l6.5 7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
                     </svg>
                   </button>
                   <button
@@ -156,8 +169,8 @@ export default function ProductModal({
                     aria-label="Foto berikutnya"
                     onClick={() => goToSlide(slideIdx + 1)}
                   >
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                      <path d="M9.5 5 16 12l-6.5 7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M9.5 5 16 12l-6.5 7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
                     </svg>
                   </button>
                   <div className="slider-dots" id="sliderDots" role="tablist" aria-label="Pilih foto produk">
@@ -176,7 +189,6 @@ export default function ProductModal({
             </div>
 
             <div className="product-modal-body">
-              <span className="modal-kicker">Detail Koleksi LITTLESTU</span>
               <h2 className="product-modal-title" id="productModalTitle">
                 {product.name}
               </h2>
@@ -185,7 +197,7 @@ export default function ProductModal({
               </p>
 
               <div className="modal-option-group">
-                <span className="modal-option-label">Pilih Warna:</span>
+                <span className="modal-option-label">Warna</span>
                 <div className="product-modal-colors" id="productModalColors" role="group" aria-label="Warna tersedia">
                   {colors.map((c, idx) => (
                     <button
@@ -206,7 +218,7 @@ export default function ProductModal({
 
               <div className="modal-option-group">
                 <div className="modal-option-head">
-                  <span className="modal-option-label">Pilih Ukuran:</span>
+                  <span className="modal-option-label">Ukuran</span>
                   <span className="product-modal-size" id="productModalSize">
                     {product.size_note}
                   </span>
@@ -231,7 +243,7 @@ export default function ProductModal({
 
               {pairProducts.length > 0 && (
                 <div className="modal-pair-box" id="modalPairBox">
-                  <span className="modal-option-label">Cocok Dipadukan Dengan (Mix &amp; Match):</span>
+                  <span className="modal-option-label">Cocok dipadukan dengan</span>
                   <div className="modal-pair-list" id="modalPairList">
                     {pairProducts.map((pair) => (
                       <button
@@ -269,7 +281,7 @@ export default function ProductModal({
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    TikTok Shop
+                    Beli di TikTok Shop
                   </a>
                 </div>
                 <a
@@ -279,11 +291,11 @@ export default function ProductModal({
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                     <path d="M4 20l1.3-3.8A8 8 0 1 1 8.8 19L4 20Z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
                   </svg>
                   <span id="productModalWaText">
-                    Tanya Stok {product.name} ({selectedSize || 'Pilih Size'}) via WhatsApp
+                    Tanya stok ({selectedSize || 'Pilih ukuran'}) via WhatsApp
                   </span>
                 </a>
               </div>
