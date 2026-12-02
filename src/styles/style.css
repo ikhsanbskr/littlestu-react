@@ -372,35 +372,177 @@ p { margin: 0; }
 }
 .hero-photo-tag:hover { background: #ffffff; transform: translateY(-2px); }
 
-/* Perks (Ivory Band) */
-.perks {
-  border-top: 1px solid var(--color-border);
-  border-bottom: 1px solid var(--color-border);
-  background: var(--color-surface);
-}
+/* Perks Cards & Detail Modal */
+.perks { padding: 8px 0 36px; background: var(--color-bg); }
 .perks-wrap { max-width: var(--container); margin: 0 auto; padding: 0 var(--gutter); }
-.perks-list { display: grid; grid-template-columns: 1fr; }
-.perk-item {
-  padding: 14px 0;
+.perks-list { display: grid; grid-template-columns: 1fr; gap: 12px; }
+.perk-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
   display: flex;
-  flex-direction: row;
-  align-items: flex-start;
-  gap: 12px;
-  border-bottom: 1px solid var(--color-border);
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+  box-shadow: var(--shadow-soft);
+  transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease), transform 0.15s var(--ease);
 }
-.perk-item:last-child { border-bottom: none; }
+.perk-card:hover { border-color: var(--color-border-strong); box-shadow: var(--shadow-hover); transform: translateY(-2px); }
+.perk-card:active { transform: scale(0.98); }
+.perk-card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .perk-icon {
-  width: 20px;
-  height: 20px;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-warm);
   color: var(--color-accent-dk);
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  margin-top: 2px;
 }
-.perk-item h3 { font-size: 0.92rem; font-weight: 600; margin-bottom: 2px; }
-.perk-item p { font-size: 0.82rem; color: var(--color-muted); line-height: 1.45; }
+.perk-more { font-size: 0.76rem; font-weight: 600; color: var(--color-accent-dk); }
+.perk-card h3 { font-size: 0.96rem; font-weight: 600; color: var(--color-ink); }
+.perk-card p { font-size: 0.84rem; color: var(--color-muted); line-height: 1.48; }
+
+.perk-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 220;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.perk-dialog {
+  width: 100%;
+  max-width: 440px;
+  max-height: 90svh;
+  overflow-y: auto;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-modal);
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  transform: scale(0.95);
+  opacity: 0;
+  transition: transform 0.24s var(--ease), opacity 0.2s var(--ease);
+}
+.perk-modal.is-open .perk-dialog { transform: scale(1); opacity: 1; }
+.perk-dialog-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 4;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255, 252, 247, 0.94);
+  border: 1px solid var(--color-border-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-ink);
+  transition: background-color 0.18s var(--ease), transform 0.15s var(--ease);
+}
+.perk-dialog-close:hover { background: #ffffff; transform: scale(1.05); }
+.perk-dialog-visual {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: var(--color-surface-warm);
+  overflow: hidden;
+}
+.perk-dialog-visual img { width: 100%; height: 100%; object-fit: cover; }
+.perk-dialog-visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(42, 30, 21, 0.85) 0%, rgba(42, 30, 21, 0.22) 55%, transparent 100%);
+  pointer-events: none;
+}
+.perk-dialog-visual-caption {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 14px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fffcf7;
+}
+.perk-dialog-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(255, 252, 247, 0.2);
+  border: 1px solid rgba(255, 252, 247, 0.38);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #fffcf7;
+}
+.perk-dialog-visual-caption h2 {
+  color: #fffcf7;
+  font-size: 1.15rem;
+  line-height: 1.2;
+}
+.perk-dialog-body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.perk-fact-strip {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+.perk-fact-item {
+  padding: 9px 10px;
+  border-right: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.perk-fact-item:last-child { border-right: none; }
+.perk-fact-item dt { font-size: 0.68rem; color: var(--color-muted); font-weight: 500; }
+.perk-fact-item dd { margin: 0; font-size: 0.78rem; font-weight: 700; color: var(--color-ink); }
+.perk-dialog-desc { font-size: 0.85rem; color: var(--color-body); line-height: 1.55; }
+.perk-point-list { display: flex; flex-direction: column; gap: 7px; }
+.perk-point-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 9px 11px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: 0.81rem;
+  color: var(--color-muted);
+  line-height: 1.45;
+}
+.perk-point-card svg { color: var(--color-sage); flex-shrink: 0; margin-top: 2px; }
+.perk-dialog-foot { margin-top: 2px; }
+.perk-dialog-foot .btn { width: 100%; }
+
+@media (min-width: 680px) {
+  .perk-dialog {
+    max-width: 680px;
+    grid-template-columns: 0.92fr 1.08fr;
+    overflow: hidden;
+  }
+  .perk-dialog-visual { aspect-ratio: auto; height: 100%; min-height: 360px; }
+  .perk-dialog-body { padding: 20px; overflow-y: auto; }
+}
 
 /* Categories: Mobile Snap Strip + Desktop 12-Col Asymmetric Bento */
 .categories { padding: 44px 0 40px; background: var(--color-bg); }
@@ -1113,10 +1255,8 @@ body.modal-open { overflow: hidden; }
 @media (min-width: 768px) {
   .topbar-inner { justify-content: space-between; }
   .topbar-links { display: inline-flex; }
-  .perks-list { grid-template-columns: repeat(3, 1fr); }
-  .perk-item { padding: 14px 20px; border-bottom: none; border-right: 1px solid var(--color-border); }
-  .perk-item:first-child { padding-left: 0; }
-  .perk-item:last-child { border-right: none; padding-right: 0; }
+  .perks-list { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .perk-dialog-foot .btn { width: auto; }
   .featured-bento { grid-template-columns: 1.35fr 1fr; align-items: stretch; }
   .featured-slider { height: 480px; }
   .featured-slide { aspect-ratio: auto; height: 480px; min-height: 0; }
