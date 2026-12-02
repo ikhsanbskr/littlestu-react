@@ -10,10 +10,17 @@ const DEFAULT_SIZE_TIERS = [
   { code: '4L – 5L', ageLabel: '10 – 12 Tahun', maxHeight: 999, maxWeight: 999, maxAge: 99 },
 ];
 
+const AGE_PRESETS = [
+  { label: 'Balita (2 thn)', age: 2, weight: 12, height: 86 },
+  { label: 'TK (4 thn)', age: 4, weight: 17, height: 104 },
+  { label: 'SD awal (7 thn)', age: 7, weight: 23, height: 118 },
+  { label: 'SD akhir (10 thn)', age: 10, weight: 32, height: 135 },
+];
+
 export default function SizeGuideSection({ sizeGuides, waNumber }) {
-  const [ageInput, setAgeInput] = useState('4');
-  const [weightInput, setWeightInput] = useState('17');
-  const [heightInput, setHeightInput] = useState('104');
+  const [age, setAge] = useState(4);
+  const [weight, setWeight] = useState(17);
+  const [height, setHeight] = useState(104);
   const [fitPref, setFitPref] = useState('regular');
 
   const tiers = useMemo(() => {
@@ -28,9 +35,6 @@ export default function SizeGuideSection({ sizeGuides, waNumber }) {
   }, [sizeGuides]);
 
   const result = useMemo(() => {
-    const age = parseFloat(ageInput) || 4;
-    const weight = parseFloat(weightInput) || 17;
-    const height = parseFloat(heightInput) || 104;
     const loosePref = fitPref === 'loose';
 
     let idxH = tiers.findIndex((t) => height <= t.maxHeight);
@@ -49,12 +53,19 @@ export default function SizeGuideSection({ sizeGuides, waNumber }) {
 
     return {
       code: tier.code,
+      bestIdx,
       desc: `Tinggi ${height} cm, berat ${weight} kg (${
         loosePref ? 'potongan agak longgar' : `estimasi usia ${tier.ageLabel}`
       }).`,
       waUrl: buildWaUrl(waNumber, waText),
     };
-  }, [ageInput, weightInput, heightInput, fitPref, tiers, waNumber]);
+  }, [age, weight, height, fitPref, tiers, waNumber]);
+
+  const applyPreset = (preset) => {
+    setAge(preset.age);
+    setWeight(preset.weight);
+    setHeight(preset.height);
+  };
 
   return (
     <section className="size-guide" id="size-guide" aria-label="Kalkulator dan panduan ukuran anak">
@@ -62,52 +73,134 @@ export default function SizeGuideSection({ sizeGuides, waNumber }) {
         <div>
           <h2>Cek ukuran anak</h2>
         </div>
+        <p className="section-note">Geser pengukur atau pilih cepat usia si kecil</p>
       </div>
 
       <div className="size-guide-inner">
         <div className="size-calc-card" data-reveal>
           <div className="size-calc-head">
             <h3>Kalkulator ukuran</h3>
+            <div className="size-presets" role="group" aria-label="Pilihan cepat usia anak">
+              {AGE_PRESETS.map((p) => {
+                const isActive = age === p.age && weight === p.weight && height === p.height;
+                return (
+                  <button
+                    key={p.label}
+                    type="button"
+                    className={`size-preset-btn${isActive ? ' is-active' : ''}`}
+                    onClick={() => applyPreset(p)}
+                  >
+                    {p.label}
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
           <form id="sizeCalcForm" className="size-calc-form" noValidate onSubmit={(e) => e.preventDefault()}>
-            <div className="calc-row">
-              <div className="calc-field">
-                <label htmlFor="calcAge">Usia (tahun)</label>
-                <input
-                  type="number"
-                  id="calcAge"
-                  min="1"
-                  max="14"
-                  step="1"
-                  value={ageInput}
-                  onChange={(e) => setAgeInput(e.target.value)}
-                />
+            <div className="slider-field">
+              <div className="slider-field-head">
+                <label htmlFor="calcAge">Usia anak</label>
+                <div className="stepper-group">
+                  <button
+                    type="button"
+                    className="stepper-btn"
+                    aria-label="Kurangi usia"
+                    onClick={() => setAge((v) => Math.max(1, v - 1))}
+                  >
+                    −
+                  </button>
+                  <span className="slider-value">{age} thn</span>
+                  <button
+                    type="button"
+                    className="stepper-btn"
+                    aria-label="Tambah usia"
+                    onClick={() => setAge((v) => Math.min(12, v + 1))}
+                  >
+                    +
+                  </button>
+                </div>
               </div>
-              <div className="calc-field">
-                <label htmlFor="calcWeight">Berat (kg)</label>
-                <input
-                  type="number"
-                  id="calcWeight"
-                  min="8"
-                  max="45"
-                  step="0.5"
-                  value={weightInput}
-                  onChange={(e) => setWeightInput(e.target.value)}
-                />
+              <input
+                type="range"
+                id="calcAge"
+                className="size-slider"
+                min="1"
+                max="12"
+                step="1"
+                value={age}
+                onChange={(e) => setAge(Number(e.target.value))}
+              />
+            </div>
+
+            <div className="slider-field">
+              <div className="slider-field-head">
+                <label htmlFor="calcWeight">Berat badan</label>
+                <div className="stepper-group">
+                  <button
+                    type="button"
+                    className="stepper-btn"
+                    aria-label="Kurangi berat"
+                    onClick={() => setWeight((v) => Math.max(8, Number((v - 0.5).toFixed(1))))}
+                  >
+                    −
+                  </button>
+                  <span className="slider-value">{weight} kg</span>
+                  <button
+                    type="button"
+                    className="stepper-btn"
+                    aria-label="Tambah berat"
+                    onClick={() => setWeight((v) => Math.min(40, Number((v + 0.5).toFixed(1))))}
+                  >
+                    +
+                  </button>
+                </div>
               </div>
-              <div className="calc-field">
-                <label htmlFor="calcHeight">Tinggi (cm)</label>
-                <input
-                  type="number"
-                  id="calcHeight"
-                  min="75"
-                  max="155"
-                  step="1"
-                  value={heightInput}
-                  onChange={(e) => setHeightInput(e.target.value)}
-                />
+              <input
+                type="range"
+                id="calcWeight"
+                className="size-slider"
+                min="8"
+                max="40"
+                step="0.5"
+                value={weight}
+                onChange={(e) => setWeight(Number(e.target.value))}
+              />
+            </div>
+
+            <div className="slider-field">
+              <div className="slider-field-head">
+                <label htmlFor="calcHeight">Tinggi badan</label>
+                <div className="stepper-group">
+                  <button
+                    type="button"
+                    className="stepper-btn"
+                    aria-label="Kurangi tinggi"
+                    onClick={() => setHeight((v) => Math.max(75, v - 1))}
+                  >
+                    −
+                  </button>
+                  <span className="slider-value">{height} cm</span>
+                  <button
+                    type="button"
+                    className="stepper-btn"
+                    aria-label="Tambah tinggi"
+                    onClick={() => setHeight((v) => Math.min(150, v + 1))}
+                  >
+                    +
+                  </button>
+                </div>
               </div>
+              <input
+                type="range"
+                id="calcHeight"
+                className="size-slider"
+                min="75"
+                max="150"
+                step="1"
+                value={height}
+                onChange={(e) => setHeight(Number(e.target.value))}
+              />
             </div>
 
             <div className="calc-fit-row" role="radiogroup" aria-label="Preferensi potongan pakaian">
@@ -138,9 +231,20 @@ export default function SizeGuideSection({ sizeGuides, waNumber }) {
           </form>
 
           <div className="size-calc-result" id="sizeCalcResult" aria-live="polite">
+            <div className="size-scale-track" aria-hidden="true">
+              {tiers.map((t, i) => (
+                <span
+                  key={t.code}
+                  className={`size-scale-step${i === result.bestIdx ? ' is-current' : ''}`}
+                >
+                  {t.code.split(' ')[0]}
+                </span>
+              ))}
+            </div>
+
             <div className="result-badge-wrap">
               <span className="result-kicker">Rekomendasi</span>
-              <strong className="result-size" id="calcResultSize">
+              <strong key={result.code} className="result-size" id="calcResultSize">
                 Ukuran {result.code}
               </strong>
             </div>

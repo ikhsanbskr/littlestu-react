@@ -8,10 +8,9 @@ import PerksSection from './components/PerksSection';
 import CategoriesSection from './components/CategoriesSection';
 import LookbookSection from './components/LookbookSection';
 import CatalogSection from './components/CatalogSection';
-import OccasionSection from './components/OccasionSection';
 import PromoSection from './components/PromoSection';
 import SizeGuideSection from './components/SizeGuideSection';
-import StyleGallerySection from './components/StyleGallerySection';
+import OrderStepsSection from './components/OrderStepsSection';
 import ReviewsFaqSection from './components/ReviewsFaqSection';
 import AboutSection from './components/AboutSection';
 import NewsletterSection from './components/NewsletterSection';
@@ -215,17 +214,11 @@ export default function App() {
           onResetFilters={resetFilters}
         />
 
-        <OccasionSection
-          productMap={productMap}
-          waNumber={waNumber}
-          onOpenProduct={openProductModal}
-        />
-
         <PromoSection settings={settings} shopeeUrl={shopeeUrl} tiktokUrl={tiktokUrl} />
 
         <SizeGuideSection sizeGuides={sizeGuides} waNumber={waNumber} />
 
-        <StyleGallerySection onOpenProductBySlug={openProductBySlug} />
+        <OrderStepsSection waNumber={waNumber} shopeeUrl={shopeeUrl} />
 
         <ReviewsFaqSection reviews={reviews} faqs={faqs} />
 

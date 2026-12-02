@@ -1,8 +1,11 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { handleImgError, imgUrl } from '../utils/helpers';
 
 export default function LookbookSection({ slides, onOpenProductBySlug }) {
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [dragOffset, setDragOffset] = useState(0);
+  const [isDragging, setIsDragging] = useState(false);
+  const dragRef = useRef({ x: 0, y: 0, time: 0, active: false, axis: null });
 
   if (!slides || slides.length === 0) return null;
 
@@ -10,18 +13,73 @@ export default function LookbookSection({ slides, onOpenProductBySlug }) {
   const goPrev = () => setCurrentSlide((prev) => (prev - 1 + total) % total);
   const goNext = () => setCurrentSlide((prev) => (prev + 1) % total);
 
+  const onTouchStart = (e) => {
+    if (total <= 1) return;
+    dragRef.current = {
+      x: e.touches[0].clientX,
+      y: e.touches[0].clientY,
+      time: Date.now(),
+      active: true,
+      axis: null,
+    };
+    setIsDragging(true);
+  };
+
+  const onTouchMove = (e) => {
+    const st = dragRef.current;
+    if (!st.active) return;
+    const dx = e.touches[0].clientX - st.x;
+    const dy = e.touches[0].clientY - st.y;
+    if (!st.axis) {
+      if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+      st.axis = Math.abs(dx) >= Math.abs(dy) ? 'x' : 'y';
+    }
+    if (st.axis !== 'x') return;
+    const atStart = currentSlide === 0 && dx > 0;
+    const atEnd = currentSlide === total - 1 && dx < 0;
+    setDragOffset(atStart || atEnd ? dx * 0.35 : dx);
+  };
+
+  const onTouchEnd = () => {
+    const st = dragRef.current;
+    if (!st.active) return;
+    st.active = false;
+    setIsDragging(false);
+    const dx = dragOffset;
+    const velocity = Math.abs(dx) / Math.max(1, Date.now() - st.time);
+    if (st.axis === 'x' && (Math.abs(dx) > 45 || velocity > 0.25)) {
+      if (dx < 0 && currentSlide < total - 1) setCurrentSlide((p) => p + 1);
+      else if (dx > 0 && currentSlide > 0) setCurrentSlide((p) => p - 1);
+    }
+    setDragOffset(0);
+  };
+
   return (
     <section className="featured" id="collection" aria-label="Lookbook pilihan">
       <div className="section-head" data-reveal>
         <div>
           <h2>Inspirasi padu padan</h2>
         </div>
-        <p className="section-note">Klik tanda + pada foto untuk detail produk</p>
+        <p className="section-note">Geser foto atau klik tanda + untuk detail produk</p>
       </div>
 
       <div className="featured-bento">
-        <div className="featured-slider" id="featuredSlider" data-reveal>
-          <div className="featured-track" style={{ transform: `translateX(-${currentSlide * 100}%)` }}>
+        <div
+          className="featured-slider"
+          id="featuredSlider"
+          data-reveal
+          onTouchStart={onTouchStart}
+          onTouchMove={onTouchMove}
+          onTouchEnd={onTouchEnd}
+          onTouchCancel={onTouchEnd}
+        >
+          <div
+            className="featured-track"
+            style={{
+              transform: `translateX(calc(-${currentSlide * 100}% + ${dragOffset}px))`,
+              transition: isDragging ? 'none' : undefined,
+            }}
+          >
             {slides.map((slide) => {
               const hotspots = slide.hotspots || [];
               return (

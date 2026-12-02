@@ -16,9 +16,12 @@ export default function ProductModal({
   const [selectedColor, setSelectedColor] = useState('');
   const [selectedSize, setSelectedSize] = useState('');
   const [isVisible, setIsVisible] = useState(false);
+  const [dragOffset, setDragOffset] = useState(0);
+  const [isDragging, setIsDragging] = useState(false);
 
   const closeBtnRef = useRef(null);
   const lastFocusedRef = useRef(null);
+  const dragStartRef = useRef({ x: 0, y: 0, time: 0, active: false, lockedAxis: null });
 
   const images = useMemo(() => {
     if (!product) return [];
@@ -62,6 +65,8 @@ export default function ProductModal({
     const startColorIdx = matchedColorIdx >= 0 ? matchedColorIdx : 0;
 
     setSlideIdx(startColorIdx < images.length ? startColorIdx : 0);
+    setDragOffset(0);
+    setIsDragging(false);
     setSelectedColor(colors[startColorIdx]?.name || colors[0]?.name || '');
     setSelectedSize(
       initialSize && sizes.includes(initialSize)
@@ -93,6 +98,50 @@ export default function ProductModal({
   const totalImages = images.length || 1;
   const goToSlide = (idx) => {
     setSlideIdx(((idx % totalImages) + totalImages) % totalImages);
+  };
+
+  const handlePointerStart = (clientX, clientY) => {
+    if (totalImages <= 1) return;
+    dragStartRef.current = { x: clientX, y: clientY, time: Date.now(), active: true, lockedAxis: null };
+    setIsDragging(true);
+  };
+
+  const handlePointerMove = (clientX, clientY) => {
+    const st = dragStartRef.current;
+    if (!st.active) return;
+    const dx = clientX - st.x;
+    const dy = clientY - st.y;
+
+    if (!st.lockedAxis) {
+      if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+      st.lockedAxis = Math.abs(dx) >= Math.abs(dy) ? 'x' : 'y';
+    }
+    if (st.lockedAxis !== 'x') return;
+
+    const atStart = slideIdx === 0 && dx > 0;
+    const atEnd = slideIdx === totalImages - 1 && dx < 0;
+    const damped = atStart || atEnd ? dx * 0.35 : dx;
+    setDragOffset(damped);
+  };
+
+  const handlePointerEnd = () => {
+    const st = dragStartRef.current;
+    if (!st.active) return;
+    st.active = false;
+    setIsDragging(false);
+
+    const dx = dragOffset;
+    const elapsed = Math.max(1, Date.now() - st.time);
+    const velocity = Math.abs(dx) / elapsed;
+
+    if (st.lockedAxis === 'x' && (Math.abs(dx) > 45 || velocity > 0.25)) {
+      if (dx < 0 && slideIdx < totalImages - 1) {
+        setSlideIdx((prev) => prev + 1);
+      } else if (dx > 0 && slideIdx > 0) {
+        setSlideIdx((prev) => prev - 1);
+      }
+    }
+    setDragOffset(0);
   };
 
   const colorPart = selectedColor ? ` warna ${selectedColor}` : '';
@@ -133,17 +182,36 @@ export default function ProductModal({
           </button>
 
           <div className="product-modal-layout">
-            <div className="product-modal-slider" id="productModalSlider">
+            <div
+              className={`product-modal-slider${isDragging ? ' is-dragging' : ''}`}
+              id="productModalSlider"
+              onTouchStart={(e) => handlePointerStart(e.touches[0].clientX, e.touches[0].clientY)}
+              onTouchMove={(e) => handlePointerMove(e.touches[0].clientX, e.touches[0].clientY)}
+              onTouchEnd={handlePointerEnd}
+              onTouchCancel={handlePointerEnd}
+              onMouseDown={(e) => {
+                if (e.button !== 0 || e.target.closest('button')) return;
+                e.preventDefault();
+                handlePointerStart(e.clientX, e.clientY);
+              }}
+              onMouseMove={(e) => handlePointerMove(e.clientX, e.clientY)}
+              onMouseUp={handlePointerEnd}
+              onMouseLeave={handlePointerEnd}
+            >
               <div
                 className="product-modal-track"
                 id="productModalTrack"
-                style={{ transform: `translateX(-${slideIdx * 100}%)` }}
+                style={{
+                  transform: `translateX(calc(-${slideIdx * 100}% + ${dragOffset}px))`,
+                  transition: isDragging ? 'none' : undefined,
+                }}
               >
                 {(images.length ? images : [FALLBACK_IMG]).map((src, i) => (
                   <img
                     key={`${product.slug}-slide-${i}`}
                     src={src}
                     alt={`Foto produk ${product.name} ${i + 1}`}
+                    draggable={false}
                     onError={handleImgError}
                   />
                 ))}
@@ -151,6 +219,9 @@ export default function ProductModal({
 
               {totalImages > 1 && (
                 <>
+                  <span className="slide-counter" aria-hidden="true">
+                    {slideIdx + 1} / {totalImages}
+                  </span>
                   <button
                     type="button"
                     className="slider-arrow slider-arrow--prev"
